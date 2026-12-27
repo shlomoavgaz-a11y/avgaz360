@@ -183,6 +183,18 @@ section{padding:56px 0;scroll-margin-top:118px}
   padding:4px 12px;font-size:.92rem;font-weight:600}
 .testcard .test-actions{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .testcard .test-actions .btn{width:100%}
+
+/* ===== Enrichment videos ===== */
+.videos{border-top:6px solid var(--amber)}
+.video-top{display:flex;align-items:center;gap:12px}
+.play-badge{width:52px;height:52px;flex:none;border-radius:50%;background:var(--amber);
+  color:var(--amber-ink);display:grid;place-items:center}
+.videocard .video-short{font-family:"Rubik",sans-serif;font-weight:600;color:var(--ink);font-size:1.05rem}
+.video-points-title{font-family:"Rubik",sans-serif;font-size:1rem;margin:4px 0 0;color:var(--accent)}
+.videocard ul.videopoints{display:grid;gap:9px;margin:0}
+.videocard ul.videopoints li{display:flex;gap:10px;align-items:flex-start;background:none;
+  border:0;border-radius:0;padding:0;font-weight:500;line-height:1.55}
+.videocard ul.videopoints li svg{flex:none;margin-top:4px;color:var(--accent)}
 .lib-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 16px;
   border:1.5px dashed var(--line);border-radius:15px;font-weight:600}
 .lesson{margin-top:18px;background:var(--deep);color:var(--deep-ink);border-radius:var(--radius);padding:28px}
@@ -321,7 +333,9 @@ html[data-theme="dark"] .to-top{color:#06231a}
   .nav,.to-top,.cta-row,.quicklinks,.lib-controls,.quiz-actions,.share-row,.publish-box,
   .hero-photo,.about-grid figure,footer .foot-in a{display:none!important}
   body{background:#fff;color:#000;font-size:12pt;padding:0}
-  .hero,.about,.lesson,.score-box{background:#fff!important;color:#000}
+  .hero,.about,.lesson,.score-box,.weapon-tests{background:#fff!important;color:#000}
+  .weapon-tests .sec-head h2{color:#000}
+  .weapon-tests .sec-head p,.tests-note{color:#333}
   .hero .lead,.hero .subtitle,.about-note,.lesson .desc,.sec-head p{color:#333}
   section{padding:18px 0}
   .panel,.domain,.principle,.libcard,.quiz-q{box-shadow:none;break-inside:avoid}
@@ -343,6 +357,7 @@ html[data-theme="dark"] .to-top{color:#06231a}
     <nav class="nav-links" aria-label="ניווט באתר">
       <a href="#manage" data-nav="manage">מרכז דיווח והדרכה</a>
       <a href="#weapon-tests" data-nav="weapon-tests">מבחני נשק</a>
+      <a href="#videos" data-nav="videos">סרטוני העשרה</a>
       <a href="#library-sec" data-nav="library-sec">ספריית ידע</a>
       <a href="#domains" data-nav="domains">תחומי בטיחות</a>
       <a href="#winter" data-nav="winter">חורף בדרכים</a>
@@ -426,6 +441,21 @@ html[data-theme="dark"] .to-top{color:#06231a}
         <span>לגבי התוצאות: הן נאספות אצל בעל הטופס בלבד ואינן מוצגות באתר. האתר אינו מקבל ואינו שומר תשובות או ציונים — כדי לדעת את התוצאה, פנו למי ששלח לכם את המבחן.</span>
       </p>
       <div class="tests-grid" id="weaponTests"></div>
+    </div>
+  </section>
+
+  <section class="weapon-tests videos" id="videos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule" aria-hidden="true"></div>
+        <h2>סרטוני העשרה</h2>
+        <p>כל נושאי סרטוני ההעשרה מהספרייה במקום אחד — בטיחות בדרכים ונשיאת אקדח צבאי בשירות — עם התיאור והדגשים המרכזיים של כל סרטון, לצפייה מודרכת ולדיון בצוות.</p>
+      </div>
+      <p class="tests-note" role="note">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5v-7z"/></svg>
+        <span>איך צופים נכון: עוצרים רגע לפני האירוע, שואלים מה הסכנה ומה היה אפשר לעשות אחרת, ומסיימים במסקנה מעשית אחת. הסרטונים הם העשרה בלבד — אינם תחליף לתדריך, להסמכה ולהוראות המאושרות.</span>
+      </p>
+      <div class="tests-grid" id="videoCards"></div>
     </div>
   </section>
 
@@ -616,7 +646,7 @@ var TOPICS = [
  {id:'driving-mission',icon:'road',type:'הדרכה',domain:'דרכים',title:'משימת נהיגה — טיפול לפני תנועה',short:'בדיקה קצרה לפני שמתחילים לזוז — כדי לא לגלות תקלה באמצע הדרך.',desc:'טיפול לפני תנועה הוא בדיקה של כמה דקות סביב הרכב ובתוכו, לפני כל נסיעה. הוא מאתר תקלות כשהן עוד קטנות, ומוודא שהרכב, הנהג והמסלול מוכנים למשימה.',points:['סיבוב סביב הרכב: צמיגים (לחץ אוויר, חתכים וגלגל חלופי), נזילות מתחת לרכב, פנסים ומראות שלמים ונקיים','בתא הנהג: דלק, נורות אזהרה בלוח המחוונים, מגבים ומתזים תקינים, וחגורות בטיחות לכל נוסע','ציוד חובה ברכב: משולש אזהרה, אפוד זוהר, ערכת עזרה ראשונה ומטף — נגישים, לא קבורים בתא המטען','תכנון הנסיעה: מסלול, זמן הגעה, עצירות מנוחה ומזג אוויר — ויוצאים בלי לחץ של זמן','מצאתם תקלה או נורת אזהרה? לא יוצאים לדרך — מדווחים ומטפלים לפני התנועה']},
  {id:'vehicle-operation',icon:'road',type:'הדרכה',domain:'דרכים',title:'תפעול הרכב — הפעלת מפשיר אדים ומילוי נוזל שמשות',short:'שמשה נקייה וראות טובה — במיוחד בחורף ובבוקר קר.',desc:'אדים על השמשה ומתזים ריקים הם לא מטרד קטן — הם פגיעה ישירה בראות. מכירים את הכפתורים לפני שצריך אותם באמצע נסיעה, וממלאים נוזל שמשות בזמן.',points:['מפשיר אדים קדמי: מפעילים את כפתור ההפשרה (סמל שמשה עם גלים), מכוונים את זרם האוויר לשמשה ומפעילים מזגן לייבוש מהיר של האוויר','מפשיר אחורי: כפתור נפרד עם סמל מלבן — מחמם את השמשה האחורית, ומכבים אותו כשהיא מתנקה','לא מנגבים אדים ביד ולא נוהגים עם שמשה מעורפלת — עוצרים במקום בטוח ומחכים לראות מלאה','מילוי נוזל שמשות: פותחים מכסה מנוע, מאתרים את מיכל המתזים (סמל שמשה על המכסה) וממלאים נוזל שמשות ייעודי עד הסימון','בודקים שהמתזים מתיזים על השמשה ושהמגבים לא מורחים — מגב מרוח מחליפים, לא מתרגלים אליו']},
  {id:'accident-dos',icon:'road',type:'דגשים',domain:'דרכים',title:'דגשים במקרה של תאונה — ״עשה ואל תעשה״',short:'הדקות הראשונות אחרי תאונה: מגנים, מדווחים, ולא מסכנים נוספים.',desc:'בתאונה, הסכנה לא נגמרת במכה הראשונה — רכבים חולפים, דלק ואש עלולים לפגוע שוב. פועלים לפי ״עשה ואל תעשה״, בשקט ובסדר.',points:['עשה: עצרו במקום בטוח, הדליקו אורות מצוקה, לבשו אפוד זוהר והציבו משולש אזהרה במרחק בטוח מאחורי הרכב','עשה: בדקו פצועים והזעיקו עזרה — משטרה 100, מד״א 101 ומוקד היחידה לפי הנוהל — וציינו מיקום מדויק ומספר פצועים','עשה: צלמו את הזירה, החליפו פרטים עם המעורבים ורשמו שמות עדים — ודווחו למפקד ולקצין הבטיחות','אל תעשה: אל תעמדו על הכביש ואל תשאירו נוסעים ברכב חשוף לתנועה — מפנים אותם מעבר למעקה, למקום בטוח','אל תעשה: אל תזיזו פצוע קשה שלא לצורך, אל תתווכחו בזירה ואל תודו באשמה — מתארים עובדות בלבד']},
- {id:'enrichment-videos',icon:'road',type:'הדרכה',domain:'דרכים',title:'סרטוני העשרה — בטיחות בדרכים',short:'לומדים מניסיון של אחרים — לפני שמשלמים מחיר בעצמנו.',desc:'סרטוני העשרה בבטיחות בדרכים ממחישים בשניות מה שתדריך ארוך מתקשה להעביר: מרחק בלימה, הסחת דעת וטעות של רגע. צופים, עוצרים, ומדברים על מה שראינו.',points:['נושאי צפייה מומלצים: הסחת דעת מהטלפון, מהירות ומרחק בלימה, עייפות בנהיגה, מעברי חצייה והולכי רגל','לפני הצפייה שואלים שאלה מנחה אחת — ״מה הייתם עושים אחרת?״ — ואחרי הצפייה עונים עליה בקול','עוצרים את הסרטון רגע לפני האירוע ושואלים: מה הסכנה כאן, ומתי היה אפשר למנוע אותה?','מסיימים במסקנה אחת מעשית לכל נהג, לא בהרצאה — מסקנה שנאמרת בקול נזכרת בכביש','הסרטונים הם העשרה בלבד — אינם תחליף לתדריך, להסמכה ולנהלי הנהיגה המאושרים']},
+ {id:'enrichment-videos',icon:'road',type:'סרטון העשרה',domain:'דרכים',title:'סרטוני העשרה — בטיחות בדרכים',short:'לומדים מניסיון של אחרים — לפני שמשלמים מחיר בעצמנו.',desc:'סרטוני העשרה בבטיחות בדרכים ממחישים בשניות מה שתדריך ארוך מתקשה להעביר: מרחק בלימה, הסחת דעת וטעות של רגע. צופים, עוצרים, ומדברים על מה שראינו.',points:['נושאי צפייה מומלצים: הסחת דעת מהטלפון, מהירות ומרחק בלימה, עייפות בנהיגה, מעברי חצייה והולכי רגל','לפני הצפייה שואלים שאלה מנחה אחת — ״מה הייתם עושים אחרת?״ — ואחרי הצפייה עונים עליה בקול','עוצרים את הסרטון רגע לפני האירוע ושואלים: מה הסכנה כאן, ומתי היה אפשר למנוע אותה?','מסיימים במסקנה אחת מעשית לכל נהג, לא בהרצאה — מסקנה שנאמרת בקול נזכרת בכביש','הסרטונים הם העשרה בלבד — אינם תחליף לתדריך, להסמכה ולנהלי הנהיגה המאושרים']},
  {id:'road-shoulder',icon:'road',type:'דגשים',domain:'דרכים',title:'שול הדרך — ירידה לא יזומה, דגשים מצילי חיים',short:'ירדתם לשול שלא מבחירה? לא חוזרים לכביש מהבהלה — עוצרים, נושמים, וחוזרים בשליטה.',desc:'חלק מהתאונות בצה״ל נגרמות כתוצאה מירידה לא מתוכננת לשול ומסתיימות בהתהפכות. הסיבה: עלייה לא מבוקרת וביצוע סדרת פעולות לא נכונות. עיקר הטעות: חוסר מיומנות והאינסטינקט לחזור חזרה לכביש מהבהלה. אלה הדגשים מצילי החיים מכנס נהגים חודשי ינואר 2027:',points:['אחיזת הגה — יש לאחוז את ההגה בשתי הידיים','בלימה מבוקרת — אל תסובבו את ההגה חזרה לכביש, עצרו את הרכב בצורה מתונה','להסדיר נשימה — מותר לכם לעצור לרגע, לנשום ולהסדיר את הדופק','הפעלת איתות — הפעילו את האיתות כדי לסמן למשתמשי הדרך שאתם חוזרים לכביש','שימוש במראות — הביטו במראות הרכב וודאו שהדרך פנויה','עלייה מבוקרת — חזרו חזרה לכביש באופן מבוקר ובטיחותי','ללמוד וללמד — דווחו לקצין הרכב וספרו על המקרה וכיצד פעלתם במסגרת כנס נהגים חודשי']},
  {id:'drive-safe',icon:'road',type:'דגשים',domain:'דרכים',title:'נוהגים בטוח!',short:'שמרו על כללי נהיגה נכונה ובטוחה בהתאם לתנאי הדרך ומזג האוויר.',desc:'מהכרזה של כנס נהגים חודשי ינואר 2027: ״נוהגים בטוח! שמרו על כללי נהיגה נכונה ובטוחה בהתאם לתנאי הדרך ומזג־האוויר.״',points:['מתאימים את המהירות לתנאי הדרך ומזג האוויר — לא רק למהירות המותרת','שומרים מרחק מהרכב שלפנים, ובגשם או בערפל מגדילים אותו','ערניים למה שקורה מסביב: רכבים, הולכי רגל ורוכבי דו־גלגלי','יוצאים בזמן ובלי לחץ — נהיגה רגועה היא נהיגה בטוחה']},
  {id:'tired-stop',icon:'road',type:'דגשים',domain:'דרכים',title:'עייפים? עצרו!',short:'רוב התאונות שנגרמות כתוצאה מעייפות מתרחשות כמה רגעים טרם ההגעה ליעד.',desc:'מהכרזה של כנס נהגים חודשי ינואר 2027: ״עייפים? עצרו! רוב התאונות שנגרמות כתוצאה מעייפות מתרחשות כמה רגעים טרם ההגעה ליעד.״ דווקא כשכמעט הגעתם — לא לוחצים עוד קצת, עוצרים.',points:['מרגישים עייפות, כבדות בעיניים או קושי להתרכז? עוצרים במקום בטוח — לא ממשיכים ״עוד קצת״','ישנים טוב לפני נסיעה ארוכה, ועוצרים למנוחה ולהתרעננות בדרך','מתחלפים בנהיגה כשאפשר, ולא מסתמכים על קפה או על חלון פתוח','קרובים ליעד ועייפים? זה בדיוק הרגע המסוכן — עצירה קצרה מצילה חיים']},
@@ -717,6 +747,28 @@ if(testsEl){
       lessonEl.scrollIntoView({behavior:'smooth',block:'start'});
     });
     testsEl.appendChild(card);
+  });
+}
+
+/* ===== Enrichment videos section (same data as the library) ===== */
+var videosEl=$('videoCards');
+if(videosEl){
+  var PLAY='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
+  TOPICS.filter(function(t){ return t.type==='סרטון העשרה' || t.title.indexOf('סרטון')!==-1; }).forEach(function(t){
+    var card=document.createElement('article');
+    card.className='testcard videocard';
+    card.innerHTML='<div class="video-top"><span class="play-badge" aria-hidden="true">'+PLAY+'</span>'+
+      '<span class="tag">'+t.type+' · '+t.domain+'</span></div>'+
+      '<h3>'+t.title+'</h3><p class="video-short">'+t.short+'</p><p>'+t.desc+'</p>'+
+      '<h4 class="video-points-title">הדגשים המרכזיים</h4><ul class="videopoints">'+
+      t.points.map(function(pt){ return '<li>'+CHECK+'<span>'+pt+'</span></li>'; }).join('')+
+      '</ul><div class="test-actions"><button type="button" class="btn btn-amber video-details">פתיחת הדגשים בספריית הידע</button></div>';
+    card.querySelector('.video-details').addEventListener('click',function(){
+      searchEl.value=''; domainSel.value=''; typeSel.value='';
+      renderLesson(t); renderLibrary();
+      lessonEl.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    videosEl.appendChild(card);
   });
 }
 
@@ -841,7 +893,7 @@ if('IntersectionObserver' in window){
       }
     });
   },{rootMargin:'-30% 0px -60% 0px'});
-  ['manage','library-sec','domains','winter','quiz-sec','about'].forEach(function(id){
+  ['manage','weapon-tests','videos','library-sec','domains','winter','quiz-sec','about'].forEach(function(id){
     var el=$(id); if(el) observer.observe(el);
   });
 }
@@ -886,7 +938,7 @@ $('downloadBtn').addEventListener('click',function(){
   var clone=document.documentElement.cloneNode(true);
   clone.removeAttribute('data-theme'); clone.removeAttribute('data-contrast');
   clone.removeAttribute('style');
-  ['library','domainGrid','quiz','scoreBox','libCount','lesson','domainDetail','downloadStatus','weaponTests'].forEach(function(id){
+  ['library','domainGrid','quiz','scoreBox','libCount','lesson','domainDetail','downloadStatus','weaponTests','videoCards'].forEach(function(id){
     var el=clone.querySelector('#'+id); if(el) el.innerHTML='';
   });
   var toTopClone=clone.querySelector('#toTop'); if(toTopClone) toTopClone.classList.remove('show');
